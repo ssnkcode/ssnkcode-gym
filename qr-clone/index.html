@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generador QR Pro</title>
+  <script src="./libs/react.production.min.js"></script>
+  <script src="./libs/react-dom.production.min.js"></script>
+  <script src="./libs/qrcode.js"></script>
+  <script src="./libs/babel.min.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    function generateQR(data, size, logoImg) {
+      return new Promise((resolve, reject) => {
+        try {
+          const qr = qrcode(0, 'H');
+          qr.addData(data);
+          qr.make();
+
+          const moduleCount = qr.getModuleCount();
+          const border = 4;
+          const cells = moduleCount + border * 2;
+          const cell = Math.floor(size / cells);
+          const canvasSize = cell * cells;
+
+          const canvas = document.createElement('canvas');
+          canvas.width = canvasSize;
+          canvas.height = canvasSize;
+          const ctx = canvas.getContext('2d');
+
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvasSize, canvasSize);
+
+          ctx.fillStyle = '#000000';
+          for (let r = 0; r < moduleCount; r++) {
+            for (let c = 0; c < moduleCount; c++) {
+              if (qr.isDark(r, c)) {
+                ctx.fillRect((c + border) * cell, (r + border) * cell, cell, cell);
+              }
+            }
+          }
+
+          if (logoImg) {
+            const logoSize = Math.round(canvasSize * 0.3);
+            const pos = (canvasSize - logoSize) / 2;
+            const img = new Image();
+
+            img.onload = () => {
+              const out = document.createElement('canvas');
+              out.width = logoSize;
+              out.height = logoSize;
+              const o = out.getContext('2d');
+
+              o.save();
+              o.beginPath();
+              o.arc(logoSize / 2, logoSize / 2, logoSize / 2, 0, Math.PI * 2);
+              o.closePath();
+              o.clip();
+
+              o.fillStyle = '#ffffff';
+              o.fill();
+
+              const ratio = Math.min(logoSize / img.width, logoSize / img.height);
+              const w = img.width * ratio;
+              const h = img.height * ratio;
+              o.drawImage(img, (logoSize - w) / 2, (logoSize - h) / 2, w, h);
+              o.restore();
+
+              ctx.drawImage(out, pos, pos, logoSize, logoSize);
+              resolve(canvas.toDataURL('image/png'));
+            };
+
+            img.onerror = () => reject(new Error('No se pudo cargar la imagen del logo'));
+            img.src = URL.createObjectURL(logoImg);
+          } else {
+            resolve(canvas.toDataURL('image/png'));
+          }
+        } catch (e) {
+          reject(e);
+        }
+      });
+    }
+
+    function isValidUrl(string) {
+      let url;
+      try { url = new URL(string); } catch (_) { return false; }
+      return url.protocol === 'http:' || url.protocol === 'https:';
+    }
+
+    function buildWhatsApp(phone, message) {
+      const cleanPhone = phone.replace(/[^0-9]/g, '');
+      return 'https://wa.me/' + cleanPhone + '?text=' + encodeURIComponent(message);
+    }
+
+    function buildWifi(ssid, password, encryption, hidden) {
+      return 'WIFI:T:' + encryption + ';S:' + ssid + ';P:' + password + ';' + (hidden ? 'H:true;' : '');
+    }
+
+    function QRTypeForm({ qrType, onChange }) {
+      if (qrType === 'url') return <UrlForm onChange={onChange} />;
+      if (qrType === 'whatsapp') return <WhatsAppForm onChange={onChange} />;
+      if (qrType === 'wifi') return <WifiForm onChange={onChange} />;
+      return <TextForm onChange={onChange} />;
+    }
+
+    function TextForm({ onChange }) {
+      return (
+        <div className="field">
+          <label className="field-label">Escribe tu texto</label>
+          <textarea
+            className="text-input"
+            defaultValue="¡Hola mundo!"
+            rows={4}
+            onChange={(e) => onChange({ data: e.target.value, valid: true })}
+          />
+          <p className="info-text">Ingresa cualquier texto que quieras codificar en el QR</p>
+        </div>
+      );
+    }
+
+    function UrlForm({ onChange }) {
+      return (
+        <div className="field">
+          <label className="field-label">URL</label>
+          <input
+            className="text-input"
+            type="text"
+            defaultValue="https://www.ejemplo.com"
+            onChange={(e) =>
+              onChange({
+                data: e.target.value,
+                valid: isValidUrl(e.target.value),
+                warning: !isValidUrl(e.target.value),
+              })
+            }
+          />
+          <p className="info-text">Asegúrate de incluir http:// o https://</p>
+        </div>
+      );
+    }
+
+    function WhatsAppForm({ onChange }) {
+      const [phone, setPhone] = useState('5491112345678');
+      const [message, setMessage] = useState('Hola, contacto desde el QR');
+
+      const update = (p, m) => {
+        setPhone(p);
+        setMessage(m);
+        onChange({ data: buildWhatsApp(p, m), valid: p.trim().length > 0 });
+      };
+
+      return (
+        <div className="row">
+          <div className="field half">
+            <label className="field-label">Número de teléfono</label>
+            <input
+              className="text-input"
+              type="text"
+              value={phone}
+              onChange={(e) => update(e.target.value, message)}
+            />
+            <p className="info-text">Código de país + número (ej: 5491112345678)</p>
+          </div>
+          <div className="field half">
+            <label className="field-label">Mensaje (opcional)</label>
+            <input
+              className="text-input"
+              type="text"
+              value={message}
+              onChange={(e) => update(phone, e.target.value)}
+            />
+          </div>
+        </div>
+      );
+    }
+
+    function WifiForm({ onChange }) {
+      const [ssid, setSsid] = useState('MiWiFi');
+      const [password, setPassword] = useState('contraseña123');
+      const [encryption, setEncryption] = useState('WPA');
+      const [hidden, setHidden] = useState(false);
+
+      const update = (s, p, e, h) => {
+        setSsid(s);
+        setPassword(p);
+        setEncryption(e);
+        setHidden(h);
+        onChange({ data: buildWifi(s, p, e, h), valid: s.trim().length > 0 });
+      };
+
+      return (
+        <div className="stack">
+          <div className="row">
+            <div className="field half">
+              <label className="field-label">Nombre de la red (SSID)</label>
+              <input
+                className="text-input"
+                type="text"
+                value={ssid}
+                onChange={(e) => update(e.target.value, password, encryption, hidden)}
+              />
+            </div>
+            <div className="field half">
+              <label className="field-label">Contraseña</label>
+              <input
+                className="text-input"
+                type="password"
+                value={password}
+                onChange={(e) => update(ssid, e.target.value, encryption, hidden)}
+              />
+            </div>
+          </div>
+          <div className="row">
+            <div className="field half">
+              <label className="field-label">Tipo de seguridad</label>
+              <select
+                className="text-input select"
+                value={encryption}
+                onChange={(e) => update(ssid, password, e.target.value, hidden)}
+              >
+                <option value="WPA">WPA</option>
+                <option value="WEP">WEP</option>
+                <option value="nopass">nopass</option>
+              </select>
+            </div>
+            <div className="field half">
+              <label className="checkbox-label">
+                <input
+                  type="checkbox"
+                  checked={hidden}
+                  onChange={(e) => update(ssid, password, encryption, e.target.checked)}
+                />
+                Red oculta
+              </label>
+            </div>
+          </div>
+          <p className="info-text">Con esta opción, al escanear te conectarás automáticamente a la red</p>
+        </div>
+      );
+    }
+
+    function App() {
+      const qrTypes = [
+        { id: 'text', label: '📝 Texto plano' },
+        { id: 'url', label: '🌐 URL' },
+        { id: 'whatsapp', label: '💬 WhatsApp' },
+        { id: 'wifi', label: '📶 WiFi' },
+      ];
+
+      const [qrType, setQrType] = useState('text');
+      const [qrSize, setQrSize] = useState(280);
+      const [logo, setLogo] = useState(null);
+      const [qrData, setQrData] = useState({ data: '¡Hola mundo!', valid: true, warning: false });
+      const [generated, setGenerated] = useState(null);
+      const [loading, setLoading] = useState(false);
+      const [error, setError] = useState('');
+      const [isLight, setIsLight] = useState(() => {
+        return localStorage.getItem('qr-theme') === 'light';
+      });
+
+      const toggleTheme = () => {
+        setIsLight((prev) => {
+          const next = !prev;
+          localStorage.setItem('qr-theme', next ? 'light' : 'dark');
+          return next;
+        });
+      };
+
+      React.useEffect(() => {
+        document.body.classList.toggle('light', isLight);
+      }, [isLight]);
+
+      const handleGenerate = async () => {
+        setError('');
+        setLoading(true);
+        setGenerated(null);
+        try {
+          const dataUrl = await generateQR(qrData.data, qrSize, logo);
+          setGenerated(dataUrl);
+        } catch (e) {
+          setError('❌ Error al generar el QR: ' + e.message);
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      const handleDownload = () => {
+        if (!generated) return;
+        const link = document.createElement('a');
+        link.href = generated;
+        link.download = 'codigo_qr.png';
+        link.click();
+      };
+
+      return (
+        <div className="app-container">
+          <header className="main-header">
+            <button className="theme-btn" onClick={toggleTheme} title="Cambiar tema">
+              {isLight ? '🌙' : '☀️'}
+            </button>
+            <h1>🔲 Generador QR Pro</h1>
+            <p>Crea códigos QR profesionales con estilo</p>
+          </header>
+
+          <div className="layout">
+            <aside className="sidebar">
+              <h3 className="sidebar-title">⚙️ Configuración</h3>
+              <div className="field">
+                <label className="field-label">
+                  Tamaño del QR: <strong>{qrSize}px</strong>
+                </label>
+                <input
+                  type="range"
+                  min={200}
+                  max={500}
+                  step={20}
+                  value={qrSize}
+                  onChange={(e) => setQrSize(Number(e.target.value))}
+                  className="range-input"
+                />
+              </div>
+
+              <hr className="divider" />
+
+              <h3 className="sidebar-title">📋 Tipos de QR</h3>
+              <div className="type-list">
+                {qrTypes.map((t) => (
+                  <button
+                    key={t.id}
+                    className={'type-btn ' + (qrType === t.id ? 'active' : '')}
+                    onClick={() => {
+                      setQrType(t.id);
+                      setGenerated(null);
+                    }}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+            </aside>
+
+            <main className="content">
+              <h2 className="content-title">📝 Datos del código QR</h2>
+
+              <QRTypeForm qrType={qrType} onChange={setQrData} />
+              {qrData.warning && (
+                <p className="warning-text">
+                  ⚠️ La URL no parece válida. Asegúrate de incluir http:// o https://
+                </p>
+              )}
+
+              <hr className="divider" />
+
+              <h2 className="content-title">🖼️ Personalización</h2>
+              <div className="field">
+                <label className="file-drop">
+                  <input
+                    type="file"
+                    accept="image/png,image/jpeg,image/gif,image/bmp"
+                    onChange={(e) => setLogo(e.target.files[0] || null)}
+                  />
+                  <span>Sube una imagen o logo para el centro del QR (opcional)</span>
+                </label>
+                <p className="info-text">
+                  La imagen se redimensionará automáticamente y se convertirá en circular
+                </p>
+                {logo && <p className="logo-name">✅ Logo: {logo.name}</p>}
+              </div>
+
+              <button
+                className="btn primary full-width generate-btn"
+                disabled={!qrData.valid || loading}
+                onClick={handleGenerate}
+              >
+                🎯 Generar Código QR
+              </button>
+
+              {error && <p className="error-text">{error}</p>}
+              {loading && <p className="info-text">Generando código QR...</p>}
+
+              {generated && (
+                <React.Fragment>
+                  <hr className="divider" />
+                  <h2 className="content-title success">✅ Código QR generado</h2>
+                  <div className="qr-display">
+                    <img src={generated} alt="Código QR generado" className="qr-image" />
+                  </div>
+                  <button className="btn download-btn" onClick={handleDownload}>
+                    📥 Descargar QR
+                  </button>
+                  <p className="info-text">
+                    📌 Tipo: {qrTypes.find((t) => t.id === qrType)?.label} · 📏 Tamaño:{' '}
+                    {qrSize}x{qrSize} píxeles
+                  </p>
+                  {logo && (
+                    <p className="logo-name">
+                      ✅ Logo personalizado insertado (circular y redimensionado automáticamente)
+                    </p>
+                  )}
+                </React.Fragment>
+              )}
+            </main>
+          </div>
+
+          <footer className="footer">© 2026 Todos los derechos reservados SSNKcode</footer>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>

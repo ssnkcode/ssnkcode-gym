@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video de Ejercicio | SSNKcode-plus</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-dumbbell"></i>
+            </div>
+            <div>
+                <div class="logo-text">SSNKcode-plus</div>
+                <div class="logo-sub">Video de Ejercicio</div>
+            </div>
+        </div>
+        <div class="user-info">
+            <div class="user-avatar user-avatar-regular">
+                <i class="fas fa-play"></i>
+            </div>
+            <div>
+                <div class="user-name">SSNKcode-plus</div>
+                <div class="user-role">Guía de ejecución</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <a id="backLink" class="back-link" href="index.html">
+            <i class="fas fa-arrow-left"></i>
+            <span>Volver al catálogo</span>
+        </a>
+
+        <div class="video-layout">
+            <section class="video-column">
+                <div class="video-shell">
+                    <video id="exerciseVideo" controls playsinline preload="metadata"></video>
+                    <button id="videoOverlay" class="video-overlay" type="button">
+                        <span class="overlay-play"><i class="fas fa-play"></i></span>
+                        <span class="overlay-text">Reproducir demostración</span>
+                    </button>
+                </div>
+                <div class="video-caption">
+                    <span class="demo-badge">
+                        <i class="fas fa-circle-info"></i>
+                        Video demostrativo
+                    </span>
+                    <span class="caption-routine">
+                        <i id="videoRoutineIcon" class="fas fa-dumbbell"></i>
+                        <span id="videoRoutine"></span>
+                    </span>
+                    <a id="videoSource" class="source-link" href="#" target="_blank" rel="noopener">
+                        <i class="fas fa-up-right-from-square"></i>
+                        <span>Fuente del video</span>
+                    </a>
+                </div>
+            </section>
+
+            <aside class="video-info">
+                <span id="exerciseMuscle" class="badge"></span>
+                <h1 id="exerciseName" class="video-title"></h1>
+                <p id="exerciseDescription" class="video-description"></p>
+
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <span>Grupo muscular</span>
+                        <strong id="exerciseSeries"></strong>
+                    </div>
+                    <div class="detail-item">
+                        <span>Día</span>
+                        <strong id="exerciseDay"></strong>
+                    </div>
+                    <div class="detail-item">
+                        <span>Rutina</span>
+                        <strong id="exerciseRoutine"></strong>
+                    </div>
+                    <div class="detail-item">
+                        <span>Plan</span>
+                        <strong id="exercisePlan"></strong>
+                    </div>
+                </div>
+
+                <div class="related-block">
+                    <h2 class="section-label"><i class="fas fa-list-check"></i> Más de esta rutina</h2>
+                    <div id="relatedList" class="related-list"></div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-left">
+            <div class="copyright">
+                <i class="fas fa-copyright"></i> 2026 SSNKcode-plus. Todos los derechos reservados.
+            </div>
+            <div class="app-version">Versión 2.5.1 - SSNKcode-plus</div>
+        </div>
+        <div class="footer-right">
+            <a href="https://wa.me/543541682310" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+                <span>Soporte técnico: 3541 68 2310</span>
+            </a>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="video.js"></script>
+</body>
+</html>

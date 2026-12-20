@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Rutinas | SSNKcode-plus</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-dumbbell"></i>
+            </div>
+            <div>
+                <div class="logo-text">SSNKcode-plus</div>
+                <div class="logo-sub">Catálogo de Rutinas</div>
+            </div>
+        </div>
+        <div class="user-info">
+            <div class="user-avatar user-avatar-regular">
+                <i class="fas fa-user"></i>
+            </div>
+            <div>
+                <div class="user-name">SSNKcode-plus</div>
+                <div class="user-role">Acceso por QR</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="page-head">
+            <div>
+                <h1 class="page-title user-title neon-text-blue">Catálogo de Rutinas</h1>
+                <p class="page-subtitle">Escanea tu QR y consulta los ejercicios según tu plan. Tienes 7 días de entrenamiento con 2 rutinas por día y una pestaña PLUS. Reproduce cada ejercicio para ver cómo se realiza.</p>
+            </div>
+            <div class="qr-badge">
+                <i class="fas fa-qrcode"></i>
+                <span>Acceso QR</span>
+            </div>
+        </div>
+
+        <section class="panel">
+            <div class="panel-head">
+                <h2 class="section-label"><i class="fas fa-id-card"></i> Mi plan</h2>
+                <span class="section-hint">Tu plan define los pases y la frecuencia semanal</span>
+            </div>
+            <div id="planSelector" class="plan-selector"></div>
+            <div id="planSummary" class="plan-summary"></div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head">
+                <h2 class="section-label"><i class="fas fa-layer-group"></i> Rutina del día</h2>
+                <span class="section-hint">Cada día tiene 2 rutinas</span>
+            </div>
+            <div id="routineTabs" class="routine-tabs"></div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head">
+                <h2 class="section-label"><i class="fas fa-calendar-days"></i> Días de entrenamiento</h2>
+                <span class="section-hint">Elige entre Día 1 y Día 7 o la pestaña PLUS</span>
+            </div>
+            <div id="dayTabs" class="day-tabs"></div>
+        </section>
+
+        <section class="exercises-section">
+            <div id="routineHead" class="routine-head"></div>
+            <div class="exercise-filter">
+                <div class="filter-search">
+                    <i class="fas fa-magnifying-glass"></i>
+                    <input id="exerciseSearch" type="search" placeholder="Buscar ejercicio en todo el catálogo (nombre o músculo)..." autocomplete="off" aria-label="Buscar ejercicio">
+                    <button id="exerciseSearchClear" type="button" class="search-clear" aria-label="Limpiar búsqueda">
+                        <i class="fas fa-xmark"></i>
+                    </button>
+                </div>
+                <div id="groupFilter" class="group-filter" aria-label="Filtrar por grupo muscular"></div>
+                <span id="filterCount" class="filter-count"></span>
+            </div>
+            <div id="exerciseGroups" class="exercise-groups"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-left">
+            <div class="copyright">
+                <i class="fas fa-copyright"></i> 2026 SSNKcode-plus. Todos los derechos reservados.
+            </div>
+            <div class="app-version">Versión 2.5.1 - SSNKcode-plus</div>
+        </div>
+        <div class="footer-right">
+            <a href="https://wa.me/543541682310" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+                <span>Soporte técnico: 3541 68 2310</span>
+            </a>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
