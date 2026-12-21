@@ -423,8 +423,8 @@ function renderExercises() {
 }
 
 function renderAll() {
-  renderPlanSelector();
-  renderPlanSummary();
+  // renderPlanSelector();
+  // renderPlanSummary();
   renderDayTabs();
   renderRoutineTabs();
   renderRoutineHead();
