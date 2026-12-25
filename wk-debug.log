@@ -1,0 +1,272 @@
+🪵  Writing logs to "C:\Users\Rcrs\.wrangler\logs\wrangler-2026-12-25_23-22-10_610.log"
+.env file not found at "C:\Users\Rcrs\Desktop\upc\app-gym\rutinas\.env". Continuing... For more details, refer to https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+.env file not found at "C:\Users\Rcrs\Desktop\upc\app-gym\rutinas\.env.local". Continuing... For more details, refer to https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+
+ ⛅️ wrangler 4.177.0
+────────────────────
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mUSE `cf`, THE CLOUDFLARE CLI[0m
+
+  `cf` 1.0 is now Cloudflare's recommended default CLI.
+  Use it alongside Wrangler for account and platform resource tasks, and find commands in plain language.
+  For Workers, `cf` offers typed configuration and reusable builds.
+  
+  Global install (`npm install -g cf@latest`) or read-only migration preview (`npx cf migrate --dry-run`).
+  Each option requires explicit user approval before running or installing `cf` or changing the project.
+  Read the docs at [4mhttps://developers.cloudflare.com/cf/[0m
+  Set WRANGLER_HIDE_BANNER=true to hide the Wrangler banner.
+
+
+Metrics dispatcher: Posting data {"deviceId":"d60b956e-ca15-456c-8a1e-25e1dd943eee","event":"wrangler command started","timestamp":1798240931290,"properties":{"amplitude_session_id":1798240931282,"amplitude_event_id":0,"wranglerVersion":"4.177.0","wranglerMajorVersion":4,"wranglerMinorVersion":177,"wranglerPatchVersion":0,"osPlatform":"Windows","osVersion":"Windows 11 Home","nodeVersion":24,"packageManager":"npm","isFirstUsage":false,"configFileType":"none","isCI":false,"isPagesCI":false,"isWorkersCI":false,"isInteractive":false,"hasAssets":false,"agent":"opencode","argsUsed":["branch","projectName"],"argsCombination":"branch, projectName","sanitizedCommand":"pages deploy","sanitizedArgs":{},"currentAgentSkillsInstalled":false}}
+-- START CF API REQUEST: GET https://api.cloudflare.com/client/v4/accounts/2ffe473432595b1e2203f3b809929717/pages/projects/ssnk-gym-rutinas
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+-- END CF API REQUEST
+-- START CF API RESPONSE: OK 200
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+-- END CF API RESPONSE
+Pages-to-Workers delegation skipped: unsupported args: --branch, --commit-dirty
+pages deploy: Detecting git repository information...
+pages deploy: Git repository detected
+pages deploy: Working directory dirty status: true
+pages deploy: Using provided branch: "main"
+pages deploy: Detected commit hash: "84ebfd42922fec1d3e041e1807299e071a61d11e"
+pages deploy: Detected commit message: "Update"
+pages deploy: Git information summary - branch: main, commitHash: 84ebfd42922fec1d3e041e1807299e071a61d11e, commitDirty: true
+Metrics dispatcher: Posting data {"deviceId":"d60b956e-ca15-456c-8a1e-25e1dd943eee","event":"delegate pages to workers","timestamp":1798240932898,"properties":{"amplitude_session_id":1798240932541,"amplitude_event_id":0,"wranglerVersion":"4.177.0","wranglerMajorVersion":4,"wranglerMinorVersion":177,"wranglerPatchVersion":0,"osPlatform":"Windows","osVersion":"Windows 11 Home","nodeVersion":24,"packageManager":"npm","isFirstUsage":false,"configFileType":"none","isCI":false,"isPagesCI":false,"isWorkersCI":false,"isInteractive":false,"hasAssets":false,"agent":"opencode","category":"Workers","os":"win32:x64","command":"deploy","result":"ineligible","reason":"unsupported_args","forceUsed":false,"currentAgentSkillsInstalled":false}}
+-- START CF API REQUEST: GET https://api.cloudflare.com/client/v4/accounts/2ffe473432595b1e2203f3b809929717/pages/projects/ssnk-gym-rutinas
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+-- END CF API REQUEST
+-- START CF API RESPONSE: OK 200
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+-- END CF API RESPONSE
+-- START CF API REQUEST: GET https://api.cloudflare.com/client/v4/accounts/2ffe473432595b1e2203f3b809929717/pages/projects/ssnk-gym-rutinas/upload-token
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+-- END CF API REQUEST
+-- START CF API RESPONSE: OK 200
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+-- END CF API RESPONSE
+-- START CF API REQUEST: GET https://api.cloudflare.com/client/v4/accounts/2ffe473432595b1e2203f3b809929717/pages/projects/ssnk-gym-rutinas/upload-token
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+-- END CF API REQUEST
+-- START CF API RESPONSE: OK 200
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+-- END CF API RESPONSE
+-- START CF API REQUEST: POST https://api.cloudflare.com/client/v4/pages/assets/check-missing
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+-- END CF API REQUEST
+-- START CF API RESPONSE: OK 200
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+-- END CF API RESPONSE
+Uploading... (9/173)
+POST /pages/assets/upload
+-- START CF API REQUEST: POST https://api.cloudflare.com/client/v4/pages/assets/upload
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+-- END CF API REQUEST
+POST /pages/assets/upload
+-- START CF API REQUEST: POST https://api.cloudflare.com/client/v4/pages/assets/upload
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+-- END CF API REQUEST
+POST /pages/assets/upload
+-- START CF API REQUEST: POST https://api.cloudflare.com/client/v4/pages/assets/upload
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+-- END CF API REQUEST
+failed: TypeError: fetch failed
+    at Object.processResponse (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\undici\lib\web\fetch\index.js:272:16)
+    at C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\undici\lib\web\fetch\index.js:1111:19
+    at node:internal/process/task_queues:151:7
+    at AsyncResource.runInAsyncScope (node:async_hooks:214:14)
+    at AsyncResource.runMicrotask (node:internal/process/task_queues:148:8)
+    at C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\undici\index.js:159:7
+    at async performApiFetchBase (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\wrangler\wrangler-dist\cli.js:19407:9)
+    at async fetchInternalBase (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\wrangler\wrangler-dist\cli.js:19416:19)
+    at async fetchResultBase (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\wrangler\wrangler-dist\cli.js:19456:51)
+    at async doUpload (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\wrangler\wrangler-dist\cli.js:179822:18)
+    at async C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\wrangler\wrangler-dist\cli.js:58153:22 {
+  [cause]: SocketError: other side closed
+      at TLSSocket.onHttpSocketEnd (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\undici\lib\dispatcher\client-h1.js:1027:22)
+      at TLSSocket.emit (node:events:520:35)
+      at TLSSocket.emit (node:domain:489:12)
+      at endReadableNT (node:internal/streams/readable:1701:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'UND_ERR_SOCKET',
+    socket: {
+      localAddress: '192.168.0.103',
+      localPort: 62392,
+      remoteAddress: '104.19.192.175',
+      remotePort: 443,
+      remoteFamily: 'IPv4',
+      timeout: undefined,
+      bytesWritten: 52294254,
+      bytesRead: 0
+    }
+  }
+} retrying...
+POST /pages/assets/upload
+-- START CF API REQUEST: POST https://api.cloudflare.com/client/v4/pages/assets/upload
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+-- END CF API REQUEST
+failed: TypeError: fetch failed
+    at Object.processResponse (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\undici\lib\web\fetch\index.js:272:16)
+    at C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\undici\lib\web\fetch\index.js:1111:19
+    at node:internal/process/task_queues:151:7
+    at AsyncResource.runInAsyncScope (node:async_hooks:214:14)
+    at AsyncResource.runMicrotask (node:internal/process/task_queues:148:8)
+    at C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\undici\index.js:159:7
+    at async performApiFetchBase (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\wrangler\wrangler-dist\cli.js:19407:9)
+    at async fetchInternalBase (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\wrangler\wrangler-dist\cli.js:19416:19)
+    at async fetchResultBase (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\wrangler\wrangler-dist\cli.js:19456:51)
+    at async doUpload (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\wrangler\wrangler-dist\cli.js:179822:18)
+    at async C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\wrangler\wrangler-dist\cli.js:58153:22 {
+  [cause]: HeadersTimeoutError: Headers Timeout Error
+      at FastTimer.onParserTimeout [as _onTimeout] (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\undici\lib\dispatcher\client-h1.js:869:28)
+      at Timeout.onTick [as _onTimeout] (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\undici\lib\util\timers.js:162:13)
+      at listOnTimeout (node:internal/timers:608:17)
+      at process.processTimers (node:internal/timers:543:7) {
+    code: 'UND_ERR_HEADERS_TIMEOUT'
+  }
+} retrying...
+failed: TypeError: fetch failed
+    at Object.processResponse (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\undici\lib\web\fetch\index.js:272:16)
+    at C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\undici\lib\web\fetch\index.js:1111:19
+    at node:internal/process/task_queues:151:7
+    at AsyncResource.runInAsyncScope (node:async_hooks:214:14)
+    at AsyncResource.runMicrotask (node:internal/process/task_queues:148:8)
+    at C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\undici\index.js:159:7
+    at async performApiFetchBase (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\wrangler\wrangler-dist\cli.js:19407:9)
+    at async fetchInternalBase (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\wrangler\wrangler-dist\cli.js:19416:19)
+    at async fetchResultBase (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\wrangler\wrangler-dist\cli.js:19456:51)
+    at async doUpload (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\wrangler\wrangler-dist\cli.js:179822:18)
+    at async C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\wrangler\wrangler-dist\cli.js:58153:22 {
+  [cause]: HeadersTimeoutError: Headers Timeout Error
+      at FastTimer.onParserTimeout [as _onTimeout] (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\undici\lib\dispatcher\client-h1.js:869:28)
+      at Timeout.onTick [as _onTimeout] (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\undici\lib\util\timers.js:162:13)
+      at listOnTimeout (node:internal/timers:608:17)
+      at process.processTimers (node:internal/timers:543:7) {
+    code: 'UND_ERR_HEADERS_TIMEOUT'
+  }
+} retrying...
+POST /pages/assets/upload
+-- START CF API REQUEST: POST https://api.cloudflare.com/client/v4/pages/assets/upload
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+-- END CF API REQUEST
+POST /pages/assets/upload
+-- START CF API REQUEST: POST https://api.cloudflare.com/client/v4/pages/assets/upload
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+-- END CF API REQUEST
+failed: TypeError: fetch failed
+    at Object.processResponse (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\undici\lib\web\fetch\index.js:272:16)
+    at C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\undici\lib\web\fetch\index.js:1111:19
+    at node:internal/process/task_queues:151:7
+    at AsyncResource.runInAsyncScope (node:async_hooks:214:14)
+    at AsyncResource.runMicrotask (node:internal/process/task_queues:148:8)
+    at C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\undici\index.js:159:7
+    at async performApiFetchBase (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\wrangler\wrangler-dist\cli.js:19407:9)
+    at async fetchInternalBase (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\wrangler\wrangler-dist\cli.js:19416:19)
+    at async fetchResultBase (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\wrangler\wrangler-dist\cli.js:19456:51)
+    at async doUpload (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\wrangler\wrangler-dist\cli.js:179822:18)
+    at async C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\wrangler\wrangler-dist\cli.js:58153:22 {
+  [cause]: HeadersTimeoutError: Headers Timeout Error
+      at FastTimer.onParserTimeout [as _onTimeout] (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\undici\lib\dispatcher\client-h1.js:869:28)
+      at Timeout.onTick [as _onTimeout] (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\undici\lib\util\timers.js:162:13)
+      at listOnTimeout (node:internal/timers:608:17)
+      at process.processTimers (node:internal/timers:543:7) {
+    code: 'UND_ERR_HEADERS_TIMEOUT'
+  }
+} retrying...
+POST /pages/assets/upload
+-- START CF API REQUEST: POST https://api.cloudflare.com/client/v4/pages/assets/upload
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+-- END CF API REQUEST
+failed: TypeError: fetch failed
+    at Object.processResponse (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\undici\lib\web\fetch\index.js:272:16)
+    at C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\undici\lib\web\fetch\index.js:1111:19
+    at node:internal/process/task_queues:151:7
+    at AsyncResource.runInAsyncScope (node:async_hooks:214:14)
+    at AsyncResource.runMicrotask (node:internal/process/task_queues:148:8)
+    at C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\undici\index.js:159:7
+    at async performApiFetchBase (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\wrangler\wrangler-dist\cli.js:19407:9)
+    at async fetchInternalBase (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\wrangler\wrangler-dist\cli.js:19416:19)
+    at async fetchResultBase (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\wrangler\wrangler-dist\cli.js:19456:51)
+    at async doUpload (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\wrangler\wrangler-dist\cli.js:179822:18)
+    at async C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\wrangler\wrangler-dist\cli.js:58153:22 {
+  [cause]: Error: read ECONNRESET
+      at TLSWrap.onStreamRead (node:internal/stream_base_commons:216:20) {
+    errno: -4077,
+    code: 'ECONNRESET',
+    syscall: 'read'
+  }
+} retrying...
+POST /pages/assets/upload
+-- START CF API REQUEST: POST https://api.cloudflare.com/client/v4/pages/assets/upload
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+-- END CF API REQUEST
+failed: TypeError: fetch failed
+    at Object.processResponse (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\undici\lib\web\fetch\index.js:272:16)
+    at C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\undici\lib\web\fetch\index.js:1111:19
+    at node:internal/process/task_queues:151:7
+    at AsyncResource.runInAsyncScope (node:async_hooks:214:14)
+    at AsyncResource.runMicrotask (node:internal/process/task_queues:148:8)
+    at C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\undici\index.js:159:7
+    at async performApiFetchBase (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\wrangler\wrangler-dist\cli.js:19407:9)
+    at async fetchInternalBase (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\wrangler\wrangler-dist\cli.js:19416:19)
+    at async fetchResultBase (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\wrangler\wrangler-dist\cli.js:19456:51)
+    at async doUpload (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\wrangler\wrangler-dist\cli.js:179822:18)
+    at async C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\wrangler\wrangler-dist\cli.js:58153:22 {
+  [cause]: SocketError: other side closed
+      at TLSSocket.onHttpSocketEnd (C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\undici\lib\dispatcher\client-h1.js:1027:22)
+      at TLSSocket.emit (node:events:520:35)
+      at TLSSocket.emit (node:domain:489:12)
+      at endReadableNT (node:internal/streams/readable:1701:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'UND_ERR_SOCKET',
+    socket: {
+      localAddress: '192.168.0.103',
+      localPort: 27381,
+      remoteAddress: '104.19.192.174',
+      remotePort: 443,
+      remoteFamily: 'IPv4',
+      timeout: undefined,
+      bytesWritten: 54424485,
+      bytesRead: 0
+    }
+  }
+}
+
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mFailed to upload files. Please try again. Error: {})[0m
+
+
+Error: Failed to upload files. Please try again. Error: {})
+    at C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\wrangler\wrangler-dist\cli.js:179853:27
+    at async C:\Users\Rcrs\AppData\Local\npm-cache\_npx\d77349f55c2be1c0\node_modules\wrangler\wrangler-dist\cli.js:58153:22
+Metrics dispatcher: Posting data {"deviceId":"d60b956e-ca15-456c-8a1e-25e1dd943eee","event":"wrangler command errored","timestamp":1798241362832,"properties":{"amplitude_session_id":1798240931282,"amplitude_event_id":1,"wranglerVersion":"4.177.0","wranglerMajorVersion":4,"wranglerMinorVersion":177,"wranglerPatchVersion":0,"osPlatform":"Windows","osVersion":"Windows 11 Home","nodeVersion":24,"packageManager":"npm","isFirstUsage":false,"configFileType":"none","isCI":false,"isPagesCI":false,"isWorkersCI":false,"isInteractive":false,"hasAssets":false,"agent":"opencode","argsUsed":["branch","projectName"],"argsCombination":"branch, projectName","sanitizedCommand":"pages deploy","sanitizedArgs":{},"durationMs":432210,"errorType":"FatalError","errorMessage":"pages upload files failed","currentAgentSkillsInstalled":false}}
+🪵  Logs were written to "C:\Users\Rcrs\.wrangler\logs\wrangler-2026-12-25_23-22-10_610.log"
