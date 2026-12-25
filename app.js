@@ -197,7 +197,6 @@ function renderRoutineTabs() {
 function renderRoutineHead() {
   const dayInfo = DAYS[state.day];
   const routine = ROUTINES[state.day].routines[state.routine];
-  const plan = PLANS[state.plan];
   const total = routine.groups.reduce((sum, group) => sum + group.exercises.length, 0);
   const focus = routine.groups.map((group) => group.name).join(" · ");
 
@@ -209,7 +208,6 @@ function renderRoutineHead() {
     </div>
     <div class="routine-head-meta">
       <div><strong>${routine.groups.length}</strong> grupos · <strong>${total}</strong> ejercicios</div>
-      <div>Plan ${plan.short} · ${plan.passes} pases al mes</div>
     </div>
   `;
 }
